@@ -1,0 +1,58 @@
+name: Selenium Tests
+on:
+  # تشغيل يدوي بس: GitHub ← Actions ← Selenium Tests ← Run workflow
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'الـ suite (اختياري) مثال: suites/customers.xml – سيبه testng.xml لتشغيل الكل'
+        required: false
+        default: 'testng.xml'
+jobs:
+  test:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    # بيوقف الرن من الأول لو أي secret ناقص أو فاضي
+    - name: Check test secrets
+      env:
+        TEST_VALID_EMAIL: ${{ secrets.TEST_VALID_EMAIL }}
+        TEST_VALID_PASSWORD: ${{ secrets.TEST_VALID_PASSWORD }}
+        TEST_INVALID_EMAIL: ${{ secrets.TEST_INVALID_EMAIL }}
+        TEST_INVALID_PASSWORD: ${{ secrets.TEST_INVALID_PASSWORD }}
+      run: |
+        missing=0
+        for name in TEST_VALID_EMAIL TEST_VALID_PASSWORD TEST_INVALID_EMAIL TEST_INVALID_PASSWORD; do
+          if [ -z "$(printenv "$name" | tr -d '[:space:]')" ]; then
+            echo "::error title=Missing secret::Secret '$name' is missing or empty."
+            missing=1
+          fi
+        done
+        exit $missing
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '21'
+        cache: maven
+    - uses: browser-actions/setup-chrome@v1
+    - name: Create test data from secrets
+      env:
+        VALID_EMAIL: ${{ secrets.TEST_VALID_EMAIL }}
+        VALID_PASSWORD: ${{ secrets.TEST_VALID_PASSWORD }}
+        INVALID_EMAIL: ${{ secrets.TEST_INVALID_EMAIL }}
+        INVALID_PASSWORD: ${{ secrets.TEST_INVALID_PASSWORD }}
+      run: |
+        python3 -c "import json,os; json.dump({'validUser':{'email':os.environ['VALID_EMAIL'],'password':os.environ['VALID_PASSWORD']},'invalidUser':{'email':os.environ['INVALID_EMAIL'],'password':os.environ['INVALID_PASSWORD']}}, open('src/test/resources/testdata/testdata.json','w'))"
+    - name: Run Selenium tests
+      env:
+        CI: '1'
+      run: mvn -B test -Dsuite=${{ inputs.suite }}
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: selenium-report
+        path: |
+          target/reports/
+          target/surefire-reports/
+          target/test-output/
+        retention-days: 30

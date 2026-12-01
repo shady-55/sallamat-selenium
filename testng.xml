@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+    كل التستات (بديل npx playwright test).
+    تشغيل: كليك يمين على الملف ده في IntelliJ ➜ Run   أو   mvn test
+    التستات بتشتغل ورا بعض (مش بالتوازي) عشان كلها بنفس الأكونت.
+    في suites تانية جاهزة في فولدر suites/ (auth / campaigns / customers ...)
+-->
+<suite name="Sallamat Selenium" verbose="1">
+
+    <test name="Auth">
+        <packages>
+            <package name="com.sallamat.tests.auth"/>
+        </packages>
+    </test>
+
+    <test name="Ads">
+        <packages>
+            <package name="com.sallamat.tests.ads"/>
+        </packages>
+    </test>
+
+    <test name="Campaigns">
+        <packages>
+            <package name="com.sallamat.tests.campaigns"/>
+            <package name="com.sallamat.tests.campaigns.autofilters"/>
+            <package name="com.sallamat.tests.campaigns.manualfilters"/>
+        </packages>
+    </test>
+
+    <test name="Customers">
+        <packages>
+            <package name="com.sallamat.tests.customers"/>
+            <package name="com.sallamat.tests.customers.filters"/>
+        </packages>
+    </test>
+
+    <test name="Settings">
+        <packages>
+            <package name="com.sallamat.tests.settings"/>
+        </packages>
+    </test>
+
+    <test name="Templates">
+        <packages>
+            <package name="com.sallamat.tests.templates"/>
+            <package name="com.sallamat.tests.templates.manage"/>
+        </packages>
+    </test>
+
+    <test name="WhatsApp Widget">
+        <packages>
+            <package name="com.sallamat.tests.widget"/>
+        </packages>
+    </test>
+</suite>

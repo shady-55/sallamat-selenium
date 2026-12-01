@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="All Tests (testng.xml)" type="TestNG">
+    <module name="sallamat-selenium" />
+    <option name="SUITE_NAME" value="$PROJECT_DIR$/testng.xml" />
+    <option name="TEST_OBJECT" value="SUITE" />
+    <option name="VM_PARAMETERS" value="-ea -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

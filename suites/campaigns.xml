@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- mvn test -Dsuite=suites/campaigns.xml  أو كليك يمين ➜ Run -->
+<suite name="Sallamat – Campaigns" verbose="1">
+    <test name="Campaigns">
+        <packages>
+            <package name="com.sallamat.tests.campaigns"/>
+            <package name="com.sallamat.tests.campaigns.autofilters"/>
+            <package name="com.sallamat.tests.campaigns.manualfilters"/>
+        </packages>
+    </test>
+</suite>

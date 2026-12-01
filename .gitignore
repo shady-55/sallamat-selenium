@@ -1,0 +1,7 @@
+target/
+*.iml
+.idea/
+!.run/
+
+# بيانات الدخول الحقيقية – متترفعش على git (testdata.example.json هو النموذج)
+src/test/resources/testdata/testdata.json

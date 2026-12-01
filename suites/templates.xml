@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- mvn test -Dsuite=suites/templates.xml  أو كليك يمين ➜ Run -->
+<suite name="Sallamat – Templates" verbose="1">
+    <test name="Templates">
+        <packages>
+            <package name="com.sallamat.tests.templates"/>
+            <package name="com.sallamat.tests.templates.manage"/>
+        </packages>
+    </test>
+</suite>

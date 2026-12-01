@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- mvn test -Dsuite=suites/ads.xml  أو كليك يمين ➜ Run -->
+<suite name="Sallamat – Ads" verbose="1">
+    <test name="Ads">
+        <packages>
+            <package name="com.sallamat.tests.ads"/>
+        </packages>
+    </test>
+</suite>
